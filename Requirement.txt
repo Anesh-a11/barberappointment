@@ -1,0 +1,8 @@
+1. Admin -> Barber 3 barber jer
+2. Select barber 
+3. Barber yg select sahaja bleh nampak
+4. services management
+5. Report dan invoices buang
+
+Dateline 22/10
+Rm130

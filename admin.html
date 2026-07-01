@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Booking Admin Panel</title>
+    <link rel="stylesheet" href="admin_style.css">
+</head>
+
+<body>
+    <div id="sidebar">
+        <h2>Admin Panel</h2>
+        <a href="#" class="sidebar-link active" data-section="dashboard">Dashboard</a>
+        <a href="#" class="sidebar-link" data-section="services">Services</a>
+        <a href="#" class="sidebar-link" data-section="appointments">Appointments</a>
+        <a href="#" class="sidebar-link" data-section="customers">Customer List</a>
+        <a href="#" class="sidebar-link" data-section="reports">Reports</a>
+        <a href="#" class="sidebar-link" data-section="invoices">Invoices</a>
+        <div id="profile">
+            <div id="profile-icon">
+                <img src="profile-icon.png" alt="Profile Icon">
+                <span id="user-name">Admin</span>
+            </div>
+            <div id="profile-menu" class="hidden">
+                <a href="#" id="sign-out">Sign Out</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+        <!-- Content sections here (same as before) -->
+        <div id="dashboard" class="section">
+            <h1>Dashboard</h1>
+            <div>
+                <h3>Quick Stats</h3>
+                <p>Total Appointments Today: 15</p>
+                <p>Revenue This Week: $1,250</p>
+                <p>New Customers This Month: 22</p>
+            </div>
+            <div>
+                <h3>Recent Activity</h3>
+                <ul>
+                    <li>John Doe booked a haircut for 3:00 PM</li>
+                    <li>Jane Smith cancelled her appointment for tomorrow</li>
+                    <li>New review received: 5 stars from Mike Johnson</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="services" class="section hidden">
+            <h1>Services</h1>
+            <table border="1">
+                <tr>
+                    <th>Service</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                </tr>
+                <tr>
+                    <td>Haircut</td>
+                    <td>30 min</td>
+                    <td>$25</td>
+                </tr>
+                <tr>
+                    <td>Shave</td>
+                    <td>20 min</td>
+                    <td>$15</td>
+                </tr>
+                <tr>
+                    <td>Hair Coloring</td>
+                    <td>60 min</td>
+                    <td>$50</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="appointments" class="section hidden">
+            <h1>Appointments</h1>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Barber</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-body">
+                    <!-- Dynamic rows will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="customers" class="section hidden">
+            <h1>Customer List</h1>
+            <table border="1">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Last Visit</th>
+                </tr>
+                <tr>
+                    <td>John Doe</td>
+                    <td>john@example.com</td>
+                    <td>123-456-7890</td>
+                    <td>2023-08-01</td>
+                </tr>
+                <tr>
+                    <td>Jane Smith</td>
+                    <td>jane@example.com</td>
+                    <td>098-765-4321</td>
+                    <td>2023-07-25</td>
+                </tr>
+                <tr>
+                    <td>Mike Johnson</td>
+                    <td>mike@example.com</td>
+                    <td>555-123-4567</td>
+                    <td>2023-08-03</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="reports" class="section hidden">
+            <h1>Reports</h1>
+            <h3>Monthly Revenue</h3>
+            <ul>
+                <li>January: $5,000</li>
+                <li>February: $5,500</li>
+                <li>March: $6,000</li>
+                <li>April: $5,800</li>
+            </ul>
+            <h3>Popular Services</h3>
+            <ol>
+                <li>Haircut (50%)</li>
+                <li>Shave (30%)</li>
+                <li>Hair Coloring (20%)</li>
+            </ol>
+        </div>
+
+        <div id="invoices" class="section hidden">
+            <h1>Invoices</h1>
+            <table border="1">
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>INV-001</td>
+                    <td>John Doe</td>
+                    <td>2023-08-01</td>
+                    <td>$25</td>
+                    <td>Paid</td>
+                </tr>
+                <tr>
+                    <td>INV-002</td>
+                    <td>Jane Smith</td>
+                    <td>2023-07-25</td>
+                    <td>$50</td>
+                    <td>Pending</td>
+                </tr>
+                <tr>
+                    <td>INV-003</td>
+                    <td>Mike Johnson</td>
+                    <td>2023-08-03</td>
+                    <td>$15</td>
+                    <td>Paid</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!-- Reschedule Modal -->
+    <div id="rescheduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Reschedule Appointment</h2>
+            <form id="rescheduleForm">
+                <label for="newDate">New Date:</label>
+                <input type="date" id="newDate" name="newDate" required>
+
+                <label for="newTime">New Time:</label>
+                <input type="time" id="newTime" name="newTime" required>
+
+                <input type="hidden" id="bookingId">
+
+                <button type="submit">Reschedule</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="admin_main.js"></script>
+</body>
+
+</html>
